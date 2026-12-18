@@ -1,0 +1,473 @@
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+  overscroll-behavior: none;
+  color-scheme: light;
+}
+#app {
+  background: var(--paper, #fff);
+}
+#app[inert] {
+  cursor: progress;
+}
+#top:has(+ #scroll #body:empty) {
+  min-height: var(--head);
+}
+.smallback {
+  display: none;
+}
+.collapsed .smallback,
+.focus .smallback {
+  display: inline-flex;
+}
+#pop {
+  max-height: 65dvh;
+  max-width: min(380px, 94vw);
+  overflow: auto;
+}
+.option {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#pop .option {
+  min-height: 34px;
+  height: auto;
+  padding-block: 7px;
+}
+#dialog,
+#dialog .dhead,
+#dialog .dbody,
+.diff > div,
+.rawhead,
+.sampleout {
+  overflow-wrap: anywhere;
+}
+pre.sampleout {
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  tab-size: 2;
+  max-height: 50vh;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.prose .tiptap {
+  min-height: 225px;
+  outline: none;
+}
+#toast {
+  pointer-events: none;
+  text-align: left;
+}
+#toast span {
+  overflow-wrap: anywhere;
+}
+.skill-icon {
+  display: inline-flex;
+}
+.start {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12vh 0 0;
+  text-align: center;
+  color: var(--dim);
+}
+.start .actions {
+  justify-content: center;
+}
+.start h2 {
+  font-size: 18px;
+  font-weight: 570;
+  word-break: break-word;
+}
+.sourcehint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 9px;
+}
+.glow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  background: var(--bluewash);
+  color: var(--violet);
+}
+.generating {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow svg {
+    animation: ts-pulse 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes ts-pulse {
+    to {
+      transform: scale(0.85);
+      opacity: 0.52;
+    }
+  }
+}
+#tree .tree {
+  max-height: min(43vh, 650px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#tree .frow button:first-child {
+  min-width: 0;
+}
+#tree .folder {
+  min-width: 0;
+  max-width: 100%;
+}
+#tree .frow button,
+#tree .folder {
+  min-height: 32px;
+}
+#side .skill:hover .skill-icon {
+  transform: translateY(-1px);
+}
+#status .bad,
+.bad {
+  color: var(--red);
+}
+#status button {
+  white-space: nowrap;
+}
+#dialog .dhead {
+  position: sticky;
+  top: 0;
+  background: var(--paper, #fff);
+  z-index: 1;
+}
+#dialog .dfoot {
+  z-index: 1;
+}
+#dialog .sub {
+  overflow-wrap: anywhere;
+}
+#dialog .diff pre {
+  tab-size: 2;
+}
+#dialog .diff > div b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#invoke input:disabled,
+#invoke select:disabled,
+#invoke button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+@media (hover: none) {
+  .fopts {
+    opacity: 1;
+  }
+  .frow .fopts {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 699px) {
+  .smallback {
+    display: inline-flex;
+    margin-left: -7px;
+  }
+  #top {
+    padding-inline: 14px;
+  }
+  #app {
+    padding-top: env(safe-area-inset-top);
+  }
+  #status,
+  .sfoot {
+    height: calc(42px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #side {
+    padding-top: env(safe-area-inset-top);
+  }
+  #desc,
+  #query,
+  dialog :is(input, textarea),
+  #invoke :is(input, select) {
+    font-size: 16px !important;
+  }
+  #tree .tree {
+    max-height: 41dvh;
+  }
+  .btn.primary {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 455px) {
+  #top .actions {
+    gap: 6px;
+  }
+  #top .btn.primary {
+    font-size: 12px;
+  }
+  #top .try {
+    width: 31px;
+  }
+  #status .estimate,
+  #status .divider {
+    display: none;
+  }
+  #status {
+    gap: 7px;
+  }
+  .actions .more {
+    width: 26px;
+  }
+  #top .crumbs {
+    flex-shrink: 1;
+  }
+  #top .expand:after {
+    display: none;
+  }
+  #hero .btn.ai {
+    flex-shrink: 0;
+  }
+  #hero .identity {
+    min-width: 0;
+  }
+  .rawstat {
+    display: none;
+  }
+  #top .compactfiles {
+    display: none !important;
+  }
+  #tabs .fname {
+    max-width: 25%;
+  }
+  #tabs:has(.fname) .tab span {
+    display: none;
+  }
+  #tabs:has(.fname) .tab svg {
+    display: block;
+  }
+  #tabs:has(.fname) {
+    gap: 12px;
+  }
+  .dfoot {
+    flex-wrap: wrap;
+  }
+}
+:host([data-dark]) {
+  color-scheme: dark;
+  --ink: #edf1f7;
+  --dim: #b3bbca;
+  --muted: #98a3b6;
+  --rule: #323844;
+  --border: #404959;
+  --wash: #252d3a;
+  --blue: #8eb8ff;
+  --bluewash: #233855;
+  --violet: #b9a4ff;
+  --green: #6ddbb3;
+  --red: #ff8e97;
+  --paper: #171b22;
+  background: var(--paper);
+}
+:host([data-dark])
+  :is(
+    main,
+    #status,
+    dialog,
+    #pop,
+    .dfoot,
+    .rich,
+    .btn:not(.ai, .primary, .dark, .red),
+    .cm-editor .cm-gutters,
+    kbd,
+    textarea,
+    select,
+    input:not([type='checkbox']),
+    .segments .sel,
+    #inspector
+  ) {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+:host([data-dark])
+  :is(
+    #side,
+    .bar,
+    pre:not(.sampleout),
+    code,
+    .num,
+    .group .num,
+    .remove-list,
+    .segments,
+    .generating .glow,
+    .discovery,
+    .discovery code,
+    .pass
+  ) {
+  background: #202631;
+}
+:host([data-dark])
+  :is(
+    .skill,
+    .back,
+    .folder,
+    .frow,
+    .minirow,
+    .ib,
+    .tab,
+    .insert,
+    .sub,
+    .group,
+    .segments button,
+    .path,
+    .link,
+    .field,
+    .fld,
+    .filebtn,
+    .adv,
+    .contextline,
+    .crumbs,
+    .saved,
+    .switchrow,
+    .frow button,
+    .rawhead,
+    .option,
+    .clib,
+    .skill:hover,
+    .example,
+    .note
+  ) {
+  color: var(--dim);
+}
+:host([data-dark])
+  :is(
+    .prose,
+    .tab.chosen,
+    .fld input,
+    .field input,
+    .field textarea,
+    .segments .sel,
+    .fieldhead,
+    .libtitle,
+    .rawhead strong,
+    .cmdline b,
+    .crumbs b,
+    .prose strong,
+    .cm-editor,
+    .sectionhead,
+    .name,
+    .skill:hover
+  ) {
+  color: var(--ink);
+}
+:host([data-dark])
+  :is(
+    .skill:hover,
+    .ib:hover,
+    .back:hover,
+    .option:hover,
+    .insert:hover,
+    .minirow:hover,
+    .folder:hover,
+    .frow:hover,
+    .btn:not(.primary, .red):hover,
+    .example:hover,
+    .btn.dark,
+    .tag,
+    .cm-activeLine,
+    .cm-activeLineGutter,
+    .cmdline
+  ) {
+  background: var(--wash);
+  border-color: var(--border);
+}
+:host([data-dark])
+  :is(
+    .skill.active,
+    .selected,
+    .minirow.current,
+    .ib.on,
+    .prose a,
+    .frow.selected button:first-child
+  ) {
+  background: var(--bluewash);
+  color: var(--blue);
+}
+:host([data-dark]) :is(.tab.chosen, .link, .adv, .filebtn, .mdicon, .blue) {
+  color: var(--blue);
+}
+:host([data-dark]) :is(.skill-icon, .otherArt) {
+  filter: brightness(1.38) saturate(0.85);
+}
+:host([data-dark]) .otherArt {
+  background: color-mix(in srgb, var(--ink) 18%, #151a22);
+}
+:host([data-dark]) .btn.ai {
+  background: #30284e;
+  color: #c9bbff;
+  border-color: #494168;
+}
+:host([data-dark])
+  :is(input:not([type='checkbox']), textarea, select, .rich, #cm, .cmdline):focus-within {
+  box-shadow: 0 0 0 3px #3663a440;
+}
+:host([data-dark]) #status .ok {
+  color: var(--green);
+}
+:host([data-dark]) :is(.danger, .bad) {
+  color: var(--red);
+}
+:host([data-dark]) :is(.removed, #rawerror) {
+  background: #3b252c;
+  color: #ffafb7;
+}
+:host([data-dark]) .added {
+  background: #19382f;
+  color: #83e2bc;
+}
+:host([data-dark]) .switchrow input:not(:checked) {
+  background: #556074;
+}
+:host([data-dark]) .cm-editor .cm-selectionBackground {
+  background: #354d71 !important;
+}
+:host([data-dark]) #side {
+  border-color: var(--rule);
+}
+.prose table :is(td, th) {
+  min-width: 3em;
+  position: relative;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.prose table th {
+  background: var(--wash);
+  font-weight: 600;
+}
+.prose table td p,
+.prose table th p {
+  margin: 0;
+}
+.prose table {
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+.prose table .selectedCell {
+  background: var(--bluewash);
+}

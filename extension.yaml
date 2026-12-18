@@ -1,0 +1,5 @@
+title: Skills
+description: Browse, draft and edit native skill bundles. Preview arguments and review AI suggestions before saving.
+format_version: 1
+js: dist/main.js
+css: dist/host.css

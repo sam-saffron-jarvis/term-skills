@@ -1,0 +1,130 @@
+/* ProseMirror essentials (base.css provides the page-level .prose/.tiptap look). */
+.ProseMirror {
+  position: relative;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  -webkit-font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
+}
+.ProseMirror pre {
+  white-space: pre-wrap;
+}
+.ProseMirror li {
+  position: relative;
+}
+.ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+.ProseMirror-hideselection {
+  caret-color: transparent;
+}
+.ProseMirror [draggable][contenteditable='false'] {
+  user-select: text;
+}
+.ProseMirror-selectednode {
+  outline: 2px solid #8cf;
+}
+li.ProseMirror-selectednode {
+  outline: none;
+}
+li.ProseMirror-selectednode:after {
+  content: '';
+  position: absolute;
+  left: -32px;
+  right: -2px;
+  top: -2px;
+  bottom: -2px;
+  border: 2px solid #8cf;
+  pointer-events: none;
+}
+img.ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+}
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+}
+.ProseMirror-gapcursor:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  border-top: 1px solid currentColor;
+  animation: ProseMirror-cursor-blink 1.1s steps(2, start) infinite;
+}
+@keyframes ProseMirror-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+
+/* CodeMirror syntax tokens (classes come from HighlightStyle in editors.js). */
+.cm-hl-strong {
+  font-weight: 650;
+  color: #1e4484;
+}
+.cm-hl-em {
+  font-style: italic;
+}
+.cm-hl-link {
+  color: #245fc0;
+}
+.cm-hl-string {
+  color: #137560;
+}
+.cm-hl-keyword {
+  color: #91469b;
+}
+.cm-hl-meta {
+  color: #2059b6;
+}
+.cm-hl-comment {
+  color: #778592;
+  font-style: italic;
+}
+.cm-hl-number {
+  color: #b35725;
+}
+.cm-hl-fn {
+  color: #5942b3;
+}
+.cm-hl-punct {
+  color: #687282;
+}
+
+:host([data-dark]) .cm-hl-strong {
+  color: #a6c8ff;
+}
+:host([data-dark]) .cm-hl-link {
+  color: #7fb2ff;
+}
+:host([data-dark]) .cm-hl-string {
+  color: #7dd6b4;
+}
+:host([data-dark]) .cm-hl-keyword {
+  color: #d8a3e8;
+}
+:host([data-dark]) .cm-hl-meta {
+  color: #8eb7ff;
+}
+:host([data-dark]) .cm-hl-comment {
+  color: #8b98a8;
+}
+:host([data-dark]) .cm-hl-number {
+  color: #f0a878;
+}
+:host([data-dark]) .cm-hl-fn {
+  color: #b9a8ff;
+}
+:host([data-dark]) .cm-hl-punct {
+  color: #9aa6b5;
+}

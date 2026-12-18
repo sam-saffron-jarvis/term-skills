@@ -1,0 +1,3 @@
+dist/** linguist-generated=true
+# Generated template literals include significant Markdown line breaks.
+dist/*.js -whitespace

@@ -1,0 +1,48 @@
+#termSkillsButton .new-chat-draft-dot[hidden] {
+  display: none !important;
+}
+#termSkillsButton .new-chat-draft-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  margin-left: 4px;
+}
+#termSkillsButton[aria-busy='true'] {
+  cursor: wait;
+  opacity: 0.65;
+}
+#termSkillsWindow {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  overscroll-behavior: none;
+}
+#termSkillsWindow:not([open]) {
+  display: none !important;
+}
+#termSkillsWindow::backdrop {
+  background: var(--bg);
+}
+#termSkillsWindow > div {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@font-face {
+  font-family: SkillsInter;
+  src: url('./inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
